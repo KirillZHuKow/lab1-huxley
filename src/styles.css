@@ -1,0 +1,240 @@
+:root {
+  --accent: #8e5254;
+  --accent-dark: #663538;
+  --paper: #fffdfb;
+  --ink: #241d1d;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 90rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2 {
+  line-height: 1.2;
+  letter-spacing: 0.045em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: 500;
+}
+
+h2 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+}
+
+p, .square-list, .next-steps {
+  margin-block: 0 1rem;
+}
+
+main section + section {
+  margin-top: 1.5rem;
+}
+
+main h2 + p {
+  text-indent: 1.15em;
+}
+
+.square-list {
+  list-style-type: square;
+}
+
+.next-steps {
+  list-style-type: lower-alpha;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.external::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-start: 0.22em;
+  vertical-align: 0.13em;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  background: linear-gradient(135deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  transform: translateY(-200%);
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.page-header {
+  padding: clamp(1.1rem, 4vw, 3.5rem) 1rem;
+  border-block: 4px solid var(--accent);
+  text-align: center;
+}
+
+@media (max-width: 30rem) {
+  .page-header h1 span {
+    display: block;
+  }
+}
+
+.page-layout {
+  display: grid;
+  grid-template-areas:
+    "nav"
+    "main"
+    "courses";
+  gap: 1.25rem;
+  padding-block: 0 1.25rem;
+}
+
+.main-content, .courses {
+  min-width: 0;
+  padding-inline: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.main-content {
+  grid-area: main;
+}
+
+.courses {
+  grid-area: courses;
+}
+
+.site-nav {
+  grid-area: nav;
+  background: var(--accent);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.125rem 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.25rem 0.45rem;
+  color: #fff;
+}
+
+.site-nav a:hover, .site-nav a:focus-visible {
+  background: var(--accent-dark);
+}
+
+.college-info {
+  border-top: 1px solid #ddcecd;
+  padding-top: 1rem;
+}
+
+.college-info details {
+  padding: 0.45rem 0.6rem;
+  scroll-margin-top: 1rem;
+}
+
+.college-info details:target, .courses:target {
+  background: #f5e8e7;
+}
+
+.college-info summary {
+  cursor: pointer;
+}
+
+.college-info details p {
+  margin: 0.4rem 0 0.2rem;
+}
+
+.page-footer {
+  padding: 1rem;
+  border-block: 4px solid var(--accent);
+}
+
+.page-footer p {
+  margin: 0;
+}
+
+@media (min-width: 44rem) {
+  .page-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas:
+      "nav nav"
+      "main courses";
+  }
+}
+
+@media (min-width: 65rem) {
+  .page-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas: "main courses nav";
+    align-items: start;
+    padding: 1.25rem;
+  }
+
+  .main-content, .courses {
+    padding-inline: 0;
+  }
+
+  .site-nav {
+    background: transparent;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .site-nav a {
+    padding: 0.9rem 0.55rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .site-nav a:hover, .site-nav a:focus-visible {
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a {
+    transition: none;
+  }
+}
